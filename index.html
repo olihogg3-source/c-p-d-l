@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CP Darts">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Country Pub Darts League</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#17191f;--panel2:#20232b;--line:#30343d;--muted:#a6abb5;--accent:#58a0ff;--green:#46c58a;--red:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f8fa;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 18px 16px;background:#111318;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.heading{font-size:23px;font-weight:800;margin-top:4px}
+.wrap{padding:16px;max-width:760px;margin:auto}.switch{display:flex;background:var(--panel);padding:4px;border-radius:14px;gap:4px;margin-bottom:16px}.switch button{flex:1;border:0;background:transparent;color:var(--muted);padding:11px 8px;border-radius:11px;font-weight:700}.switch button.active{background:#343944;color:white}
+nav{position:fixed;z-index:8;bottom:0;left:0;right:0;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:#111318ed;border-top:1px solid var(--line);display:flex;justify-content:center}
+.navinner{display:flex;max-width:600px;width:100%;gap:6px}.navinner button{flex:1;background:none;border:0;color:var(--muted);padding:9px 4px;border-radius:12px;font-size:12px}.navinner button.active{background:#303540;color:var(--accent)}.navinner b{display:block;font-size:19px;margin-bottom:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.eyebrow{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.big{font-size:29px;font-weight:850;margin:5px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);border-radius:12px;padding:12px}.stat strong{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:17px;margin:22px 0 8px}h3{font-size:15px;margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.score{font-weight:850;font-size:17px;white-space:nowrap}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#263c32;color:#85e0b5}.pill.loss{background:#40272a;color:#ffaaaa}.pill.draw{background:#3b3827;color:#f0d78b}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}.tablewrap{overflow:auto;max-height:65vh}
+button,.btn{cursor:pointer}.action{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:9px 12px;border-radius:10px;font-weight:650}.primary{background:var(--accent);color:#07111e;border:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select{background:#101217;color:#fff;border:1px solid var(--line);padding:11px;border-radius:10px;width:100%;font:inherit;margin:4px 0 10px}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+small{color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">Country Pub Darts League</div><div class="heading">Prudhoe Snooker Club</div></header>
+<main class="wrap">
+<div class="switch" id="daySwitch"><button class="active" data-day="Thursday">Thursday</button><button data-day="Friday">Friday</button></div>
+<section id="app"></section>
+</main>
+<nav><div class="navinner">
+<button class="active" data-tab="home"><b>⌂</b>Home</button>
+<button data-tab="fixtures"><b>▦</b>Fixtures</button>
+<button data-tab="table"><b>☷</b>Table</button>
+<button data-tab="players"><b>♟</b>Players</button>
+</div></nav>
+<script>
+const seed = {
+ Thursday:{
+  fixtures:[
+   ["03/12/2026","Prudhoe Snooker Club","Prudhoe Utd Services Club"],
+   ["17/12/2026","Prudhoe Snooker Club","Half Moon, Ryton"],
+   ["14/01/2027","Blucher SC","Prudhoe Snooker Club"],
+   ["21/01/2027","Prudhoe Snooker Club","Newburn Memorial Club"],
+   ["28/01/2027","Tip Top (Prudhoe Town FC)","Prudhoe Snooker Club"],
+   ["11/02/2027","Prudhoe Snooker Club","Tynedale Golf Club"],
+   ["25/02/2027",'Fox & Hounds "A" (Crawcrook)',"Prudhoe Snooker Club"],
+   ["04/03/2027","Prudhoe Snooker Club","Crawcrook SC"],
+   ["11/03/2027","Swinburne Arms (Stamfordham)","Prudhoe Snooker Club"]
+  ],
+  results:[
+   ["26/11/2026",'Prudhoe SC "B"',"Prudhoe Snooker Club",5,7],
+   ["19/11/2026","Prudhoe Snooker Club","Mickley SC",8,4],
+   ["12/11/2026","Three Tuns (Heddon-on-the-Wall)","Prudhoe Snooker Club",4,8],
+   ["22/10/2026","Throckley Bank Top SC","Prudhoe Snooker Club",6,6],
+   ["15/10/2026","Prudhoe Snooker Club","White Swan (Greenside)",10,2],
+   ["08/10/2026",'Fox & Hounds "B" (Crawcrook)',"Prudhoe Snooker Club",3,9],
+   ["01/10/2026","Prudhoe Snooker Club","Prudhoe Tavern",6,6],
+   ["24/09/2026","West Ryton Buffs","Prudhoe Snooker Club",3,9],
+   ["17/09/2026","Prudhoe Snooker Club",'Prudhoe SC "A"',11,1]
+  ],
+  table:[
+   ["Mickley SC",10,8,2,89,31,89],["Prudhoe Tavern",10,8,0,86,34,86],["Prudhoe Snooker Club",10,8,0,82,38,82],
+   ["Prudhoe Utd Services Club",10,7,3,78,42,78],["Tynedale Golf Club",9,8,1,76,32,76],["Blucher SC",9,6,0,75,33,75],
+   ["Newburn Memorial Club",10,6,2,74,46,74],["Throckley Bank Top",10,5,2,72,48,72],["Tip Top (Prudhoe)",9,6,2,61,47,61],
+   ['Prudhoe SC "B"',10,5,4,56,64,56],["Crawcrook SC",10,2,6,53,67,53],["Swinburne Arms",10,3,5,52,68,52],
+   ['Fox & Hounds (team 1)',10,2,6,52,68,52],['Fox & Hounds (team 2)',9,4,5,51,57,51],
+   ['Prudhoe SC "A"',10,2,5,47,73,47],["Half Moon, Ryton",10,3,7,40,80,40]
+  ],
+  players:[
+   ["O Hogg",9,7,2,9.00,81],["L Holt",9,7,0,8.44,76],["E Green",9,7,1,8.11,73],["S Robison",8,7,0,8.75,70],
+   ["A Marshall",10,4,1,6.40,64],["P Newton",5,2,0,6.60,33],["J Robison",4,3,0,6.00,24],["W Stokoe",3,2,0,7.33,22],
+   ["O Haughan",1,1,0,10.00,10],["J R Simpson",1,0,0,6.00,6],["J D Simpson",1,0,0,5.00,5]
+  ]
+ },
+ Friday:{fixtures:[],results:[],table:[],players:[]}
+};
+let data;
+try{data=JSON.parse(localStorage.getItem("cpdarts-v1"))||seed}catch(e){data=seed}
+let day="Thursday",tab="home";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem("cpdarts-v1",JSON.stringify(data))}
+function render(){
+ const d=data[day]; document.querySelectorAll("#daySwitch button").forEach(b=>b.classList.toggle("active",b.dataset.day===day));
+ document.querySelectorAll(".navinner button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(day==="Friday"&&!d.results.length&&!d.fixtures.length){app.innerHTML=`<div class="card"><div class="eyebrow">Friday league</div><div class="big">Coming next</div><p class="muted">Thursday is being set up first. Friday fixtures and stats will be added separately.</p></div>`;return}
+ if(tab==="home"){
+  const wins=d.results.filter(r=>r[4]>r[3]&&r[2]==="Prudhoe Snooker Club"||r[3]>r[4]&&r[1]==="Prudhoe Snooker Club").length;
+  const played=d.results.length;
+  app.innerHTML=`<div class="card"><div class="eyebrow">Thursday league overview</div><div class="big">Season at a glance</div><div class="stats"><div class="stat"><strong>${played}</strong><span>League results entered</span></div><div class="stat"><strong>${d.fixtures.length}</strong><span>Upcoming fixtures</span></div><div class="stat"><strong>${d.table.findIndex(x=>x[0]==="Prudhoe Snooker Club")+1 || "—"}</strong><span>Table position</span></div></div></div>
+  <h2>Next fixture</h2>${d.fixtures.length?fixtureCard(d.fixtures[0],0):`<div class="card empty">No fixtures loaded</div>`}
+  <h2>Latest result</h2>${d.results.length?resultCard(d.results[0]):`<div class="card empty">No results loaded</div>`}
+  <div class="card"><h3>Quick actions</h3><div class="actions"><button class="action primary" onclick="addResult()">＋ Add result</button><button class="action" onclick="tab='fixtures';render()">View fixtures</button></div></div>`;
+ }else if(tab==="fixtures"){
+  app.innerHTML=`<h2>Upcoming fixtures</h2>${d.fixtures.map((f,i)=>fixtureCard(f,i)).join("")||'<div class="card empty">No fixtures yet</div>'}<div class="actions"><button class="action primary" onclick="addFixture()">＋ Add fixture</button></div><h2>Results</h2>${d.results.map(resultCard).join("")||'<div class="card empty">No results yet</div>'}<div class="actions"><button class="action primary" onclick="addResult()">＋ Add result</button></div>`;
+ }else if(tab==="table"){
+  app.innerHTML=`<div class="card"><div class="eyebrow">League standings</div><h2 style="margin-top:5px">Thursday table</h2><div class="tablewrap"><table><thead><tr><th># / Team</th><th>P</th><th>W</th><th>L</th><th>F</th><th>A</th><th>Pts</th></tr></thead><tbody>${d.table.map((r,i)=>`<tr style="${r[0]==="Prudhoe Snooker Club"?'color:var(--accent);font-weight:800':''}"><td>${i+1}. ${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div><small>Table copied from the screenshots you supplied.</small></div>`;
+ }else{
+  app.innerHTML=`<div class="card"><div class="eyebrow">Player statistics</div><h2 style="margin-top:5px">Prudhoe Snooker Club</h2><div class="tablewrap"><table><thead><tr><th>Player</th><th>Pld</th><th>Sgl</th><th>180</th><th>Avg</th><th>Pts</th></tr></thead><tbody>${d.players.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div><small>Player stats copied from the screenshots you supplied.</small></div>`;
+ }
+}
+function fixtureCard(f,i){return `<div class="card"><div class="eyebrow">${esc(f[0])}</div><div class="row"><strong>${esc(f[1])}</strong><span class="muted">v</span><strong>${esc(f[2])}</strong></div><div class="actions"><button class="action" onclick="editFixture(${i})">Edit</button><button class="action" onclick="recordFixture(${i})">Enter result</button></div></div>`}
+function resultCard(r){let ours=r[1]==="Prudhoe Snooker Club"?r[3]:r[2]==="Prudhoe Snooker Club"?r[4]:null;let theirs=ours===r[3]?r[4]:r[3];let badge=ours===null?"Result":ours>theirs?"Win":ours<theirs?"Loss":"Draw";return `<div class="card"><div class="eyebrow">${esc(r[0])} · ${badge}</div><div class="row"><span>${esc(r[1])}</span><span class="score">${r[3]} – ${r[4]}</span><span>${esc(r[2])}</span></div></div>`}
+function addFixture(){form("Add fixture",["Date","Home team","Away team"],["date","text","text"],v=>{data[day].fixtures.push([v[0],v[1],v[2]]);save();render()})}
+function editFixture(i){let f=data[day].fixtures[i];form("Edit fixture",["Date","Home team","Away team"],["date","text","text"],v=>{data[day].fixtures[i]=v;save();render()},f)}
+function addResult(){form("Add result",["Date","Home team","Away team","Home score","Away score"],["date","text","text","number","number"],v=>{data[day].results.unshift([v[0],v[1],v[2],+v[3],+v[4]]);save();render()})}
+function recordFixture(i){let f=data[day].fixtures[i];form("Enter fixture result",["Date","Home team","Away team","Home score","Away score"],["date","text","text","number","number"],v=>{data[day].results.unshift([v[0],v[1],v[2],+v[3],+v[4]]);data[day].fixtures.splice(i,1);save();render()},[f[0],f[1],f[2],"",""])}
+function form(title,labels,types,done,defaults=[]){
+ const fields=labels.map((l,i)=>`<label>${l}</label><input id="f${i}" type="${types[i]}" value="${esc(defaults[i]??"")}" ${types[i]==="number"?'min="0"':''} required>`).join("");
+ app.innerHTML=`<div class="card"><h2 style="margin-top:0">${title}</h2><form id="entry">${fields}<div class="actions"><button class="action primary" type="submit">Save</button><button class="action" type="button" onclick="render()">Cancel</button></div></form></div>`;
+ document.getElementById("entry").onsubmit=e=>{e.preventDefault();done(labels.map((_,i)=>document.getElementById("f"+i).value))};
+}
+document.querySelectorAll("#daySwitch button").forEach(b=>b.onclick=()=>{day=b.dataset.day;render()});
+document.querySelectorAll(".navinner button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+render();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
